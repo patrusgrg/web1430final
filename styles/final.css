@@ -1,0 +1,152 @@
+/* Final Project of building game 
+   Author : Patrus Gurung
+   Date: 2025-08-9
+   Description: A simple match game where players match pairs of symbols.
+*/
+/* Basic styling for the game */
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f0f4f8;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+
+    #game {
+        text-align: center;
+    }
+
+    /* Start form - where user chooses number of symbols */
+    #startForm {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin: 20px auto;
+        max-width: 400px;
+    }
+
+    #startForm input {
+        padding: 10px;
+        margin: 0 10px;
+        border: 2px solid #3498db;
+        border-radius: 8px;
+        font-size: 16px;
+        width: 60px;
+        text-align: center;
+    }
+
+    #startButton, #playAgainButton {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        margin: 10px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #startButton:hover, #playAgainButton:hover {
+        background: #2980b9;
+    }
+
+    /* Game board  */
+    #gameBoard {
+        display: grid;
+        grid-template-rows: 1fr 1fr; 
+        gap: 10px;
+        margin: 20px auto;
+        justify-content: center;
+        max-width: 600px;
+    }
+
+    /* Individual card styling */
+    .card {
+        width: 80px;
+        height: 80px;
+        background: #34495e;
+        border: 3px solid #2c3e50;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: transparent; /* Hide the symbol initially */
+        user-select: none; /* Prevent text selection to avoid peeking */
+    }
+
+    /* Show question mark on unflipped cards */
+    .card::before {
+        content: '?';
+        color: white;
+        font-size: 28px;
+    }
+
+    /* Hover effect - card grows slightly when mouse hovers */
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Flipped card - when user clicks to reveal */
+    .card.flipped {
+        background: #f1c5c0;
+        color: white; /* Now the symbol becomes visible */
+        transform: scale(1.1);
+    }
+
+    /* Hide the question mark when card is flipped */
+    .card.flipped::before {
+        display: none;
+    }
+
+    /* Matched cards - when two cards with same symbol are found */
+    .card.matched {
+        background: #27ae60;
+        cursor: default; /* No longer clickable */
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+
+    /* Game stats styling */
+    #gameStats {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px auto;
+        max-width: 300px;
+    }
+
+    #gameStats p {
+        margin: 10px 0;
+        font-size: 18px;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    /* End game message styling */
+    #endGame {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin: 20px auto;
+        max-width: 400px;
+    }
+
+    #endGame h2 {
+        color: #27ae60;
+        margin-bottom: 20px;
+    }
+
+    #endGame p {
+        margin: 15px 0;
+        font-size: 18px;
+        color: #2c3e50;
+    }

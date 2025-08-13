@@ -1,0 +1,40 @@
+<!--Final Project of building game 
+Author : Patrus Gurung
+Date: 2025-08-9
+Description: A simple match game where players match pairs of symbols.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Game</title>
+    <link rel="stylesheet" href="styles/final.css">
+</head>
+<body>
+    <h1>Match Game</h1>
+    <div id="game">
+        <div id="startForm">
+            I want <input type="number" id="numSymbols" min="1" max="6" value="4"> symbols.
+            <button id="startButton">Play Now</button>
+        </div>
+        
+        <!--Game board will be dynamically created here -->
+        <div id="gameBoard" style="display: none;"></div>
+        
+        <!-- Game stats -->
+        <div id="gameStats" style="display: none;">
+            <p>Guesses: <span id="guessCount">0</span></p>
+            <p id="bestScore" style="display: none;">Best Score: <span id="bestScoreValue"></span> guesses</p>
+        </div>
+        
+        <!-- End game message -->
+        <div id="endGame" style="display: none;">
+            <h2>Congratulations!</h2>
+            <p>You completed the game in <span id="finalScore"></span> guesses!</p>
+            <p id="newRecord" style="display: none; color: green; font-weight: bold;">New Best Score!</p>
+            <button id="playAgainButton">Play Again</button>
+        </div>
+    </div>
+
+    <script src="scripts/final.js"></script>
